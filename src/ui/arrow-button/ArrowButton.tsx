@@ -16,19 +16,18 @@ export const ArrowButton = ({
   onClick,
 }: ArrowButtonProps): React.JSX.Element => {
   return (
-    /* Не забываем указаывать role и aria-label атрибуты для интерактивных элементов */
-    <div
-      role="button"
+    <button
+      type="button"
       aria-label="Открыть/Закрыть форму параметров статьи"
-      tabIndex={0}
+      aria-expanded={isOpen}
       className={clsx(styles.container, { [styles.container_open]: isOpen })}
       onClick={onClick}
     >
       <img
         src={arrow}
-        alt="иконка стрелочки"
+        alt=""
         className={clsx(styles.arrow, { [styles.arrow_open]: isOpen })}
       />
-    </div>
+    </button>
   );
 };
